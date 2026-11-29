@@ -99,7 +99,7 @@
           >
             <div class='loading-overlay gradient'></div>
             <div class='title-wrapper center'>
-              <h2 class='title title--primary'>
+              <h2 class='title title--primary ss'>
                 {{ 'sections.collection_template.empty' | t -}}
                 <br>
                 {{
@@ -121,19 +121,38 @@
             >
               {% assign skip_card_product_styles = false %}
               {%- comment -%}
-                Card 2x2: allowlist fissa da produzione /collections/all (esclusi black-flats e flash-sale-june-2026).
+                Card 2x2: ordine e inclusion da shop metafield gray_matters.collections_display_order
+                (array di handle pubblicati pushato dall'app). Se assente/vuoto, nessun 2x2.
+                L'handle "all" è sempre escluso (evita un box che punta a questa stessa pagina).
                 Immagine/titolo/descrizione da custom.collection_image / collection_label / collection_description.
                 16 product card tra un 2x2 e il successivo; dopo l'ultimo 2x2 tutti i product rimanenti.
                 Alternanza sinistra/destra (lg:col-start-1 / lg:col-start-3).
               {%- endcomment -%}
-              {% assign allowed_big_card_handles = 'flats,boots,pumps,mules,pervinca,mary-jane,canvas,bianco,gemma-pumps'
-                | split: ','
+              {% liquid
+                assign order_raw = shop.metafields.gray_matters.collections_display_order.value
+                if order_raw == null
+                  assign order_raw = shop.metafields.gray_matters.collections_display_order
+                endif
               %}
+              {% assign display_order_handles = order_raw %}
+              {% if display_order_handles == blank %}
+                {% assign display_order_handles = '' | split: ',' %}
+              {% elsif display_order_handles.size == blank %}
+                {% assign order_string = order_raw | append: '' | strip %}
+                {% if order_string != blank %}
+                  {% assign display_order_handles = order_string | parse_json %}
+                {% endif %}
+                {% if display_order_handles == blank or display_order_handles.size == blank %}
+                  {% assign display_order_handles = '' | split: ',' %}
+                {% endif %}
+              {% endif %}
               {% assign display_order_size = 0 %}
-              {% for handle in allowed_big_card_handles %}
-                {% assign coll = collections[handle] %}
-                {% if coll != blank %}
-                  {% assign display_order_size = display_order_size | plus: 1 %}
+              {% for handle in display_order_handles %}
+                {% if handle != blank and handle != 'all' %}
+                  {% assign coll = collections[handle] %}
+                  {% if coll != blank %}
+                    {% assign display_order_size = display_order_size | plus: 1 %}
+                  {% endif %}
                 {% endif %}
               {% endfor %}
 
@@ -163,18 +182,20 @@
                 -%}
 
                 {%- if insert_big -%}
-                  {%- comment -%} Card grande 2x2: collection da allowlist fissa + custom.collection_image {%- endcomment -%}
+                  {%- comment -%} Card grande 2x2: collection da collections_display_order + custom.collection_image {%- endcomment -%}
                   {% assign collection_for_card = '' %}
                   {% assign effective_index = big_card_index %}
                   {% assign valid_index = 0 %}
-                  {% for handle in allowed_big_card_handles %}
-                    {% assign coll = collections[handle] %}
-                    {% if coll != blank %}
-                      {% if valid_index == effective_index %}
-                        {% assign collection_for_card = coll %}
-                        {% break %}
+                  {% for handle in display_order_handles %}
+                    {% if handle != blank and handle != 'all' %}
+                      {% assign coll = collections[handle] %}
+                      {% if coll != blank %}
+                        {% if valid_index == effective_index %}
+                          {% assign collection_for_card = coll %}
+                          {% break %}
+                        {% endif %}
+                        {% assign valid_index = valid_index | plus: 1 %}
                       {% endif %}
-                      {% assign valid_index = valid_index | plus: 1 %}
                     {% endif %}
                   {% endfor %}
 
