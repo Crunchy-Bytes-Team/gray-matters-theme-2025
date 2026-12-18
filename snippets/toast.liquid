@@ -1,0 +1,17 @@
+{% comment %}
+  Page toast. Render only when it should be visible.
+  Accepts:
+  - message: {String}
+{% endcomment %}
+<div class='gm-toast' role='status' data-toast>
+  <p class='gm-toast__message'>{{ message }}</p>
+  <button
+    type='button'
+    class='gm-toast__close'
+    data-toast-close
+    aria-label='{{ 'accessibility.close' | t }}'
+  >
+    <span aria-hidden='true'>&times;</span>
+  </button>
+</div>
+<script src='{{ 'toast.js' | asset_url }}' defer></script>

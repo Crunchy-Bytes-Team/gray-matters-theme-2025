@@ -1297,3 +1297,47 @@ textarea[name='h-captcha-response'],
     color: #333;
   }
 }
+
+.gm-toast {
+  position: fixed;
+  z-index: 80;
+  top: 1.5rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: min(28rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 1rem 1rem 1rem 1.25rem;
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+  box-shadow: none;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.gm-toast[hidden] {
+  display: none;
+}
+
+.gm-toast__message {
+  flex: 1;
+  margin: 0;
+  color: #000;
+}
+
+.gm-toast__close {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
