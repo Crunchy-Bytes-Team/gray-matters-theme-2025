@@ -284,6 +284,8 @@
         "phone": "Numero di telefono",
         "comment": "Commenta",
         "requested_size": "Taglia richiesta",
+        "signup_for_updates": "Iscriviti agli aggiornamenti",
+        "inquire_post_success": "Grazie, riceverai un'email quando il prodotto sarà nuovamente disponibile.",
         "inquire_intro": "Grazie per l'interesse per Gray Matters! Inserisci nome, email e taglia desiderata e ti contatteremo con maggiori informazioni.",
         "send": "Invia",
         "post_success": "Grazie per averci contattato. Risponderemo il prima possibile.",

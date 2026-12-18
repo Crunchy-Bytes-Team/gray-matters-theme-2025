@@ -281,6 +281,8 @@
         "phone": "Phone number",
         "comment": "Comment",
         "requested_size": "Requested size",
+        "signup_for_updates": "Signup for updates",
+        "inquire_post_success": "Thank you, you'll receive an email when the product is available again.",
         "inquire_intro": "Thank you for your interest in Gray Matters! Please leave your name, email address and desired shoe size, and we'll contact you with more information.",
         "send": "Send",
         "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",

@@ -65,6 +65,9 @@
           </p>
 
           {%- form 'contact', id: 'InquireContactForm', class: 'space-y-4' -%}
+            {%- if form.posted_successfully? -%}
+              {%- assign inquire_form_posted = true -%}
+            {%- endif -%}
             <input type='hidden' name='form_type' value='contact'>
             <input type='hidden' name='utf8' value='✓'>
             <input type='hidden' name='contact[Product Name]' value='{{ product.title | escape }}'>
@@ -118,23 +121,53 @@
                 <option value=''>{{ 'templates.contact.form.requested_size' | t }}</option>
                 {%- for size_val in size_values_array -%}
                   {%- if size_val != '' -%}
-                    <option value='{{ size_val | escape }}'>{{ size_val }} - {{ 'products.product.inquire' | t | upcase }}</option>
+                    <option value='{{ size_val | escape }}'>
+                      {{ size_val }} - {{ 'products.product.inquire' | t | upcase }}
+                    </option>
                   {%- endif -%}
                 {%- endfor -%}
               </select>
             </div>
 
+            <div class='field'>
+              <label class='flex items-center gap-4 text-sm text-gray-700' for='InquireContactForm-signup'>
+                <input
+                  type='checkbox'
+                  id='InquireContactForm-signup'
+                  name='contact[Signup for updates]'
+                  value='Yes'
+                  class='m-0 h-4 w-4 shrink-0 accent-gray-900'
+                >
+                <span>{{ 'templates.contact.form.signup_for_updates' | t }}</span>
+              </label>
+            </div>
+
             <div class='pt-2'>
               <button
                 type='submit'
-                class='uppercase w-full px-6 py-3 bg-gray-900 text-white border border-gray-900 hover:bg-white hover:text-black hover:border-black focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors'
+                class='uppercase w-full px-6 py-3 bg-gray-900 text-white border border-gray-900 hover:bg-white hover:text-black hover:border-black transition-colors'
               >
                 {{ 'templates.contact.form.send' | t }}
               </button>
             </div>
           {%- endform -%}
+          <div class='hidden' aria-hidden='true'>
+            {% form 'customer', id: 'InquireNewsletterForm', novalidate: 'novalidate' %}
+              <input type='hidden' name='contact[tags]' value='newsletter'>
+              <input type='hidden' name='contact[domain]' value='{{ shop.domain }}'>
+              <input type='hidden' name='contact[name]' data-newsletter-name value=''>
+              <input type='hidden' name='contact[merge_fields][MMERGE7]' data-newsletter-size value=''>
+              <input type='hidden' name='contact[email]' data-newsletter-email value=''>
+              <input class='tripwire' autocomplete='off' type='email' name='email' tabindex='-1' value=''>
+            {% endform %}
+          </div>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+{%- if inquire_form_posted -%}
+  {% capture inquire_success_message %}{{ 'templates.contact.form.inquire_post_success' | t }}{% endcapture %}
+  {% render 'toast', message: inquire_success_message %}
+{%- endif -%}

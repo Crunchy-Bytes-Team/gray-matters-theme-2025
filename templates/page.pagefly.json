@@ -1,7 +1,7 @@
 {
   "sections": {
     "main": {
-      "type": "pagefly-render-section",
+      "type": "main-page",
       "settings": {}
     }
   },

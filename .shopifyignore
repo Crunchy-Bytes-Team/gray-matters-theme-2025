@@ -7,6 +7,7 @@ config/settings_data.json
 # Owned by PageFly: rewritten on every PageFly publish.
 templates/index.liquid
 templates/*.pf-*
+templates/page.pagefly.json
 layout/theme.pagefly.liquid
 sections/pagefly-*
 sections/pf-*
